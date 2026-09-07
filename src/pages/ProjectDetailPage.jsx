@@ -63,6 +63,36 @@ export default function ProjectDetailPage() {
                 <li key={f}>{f}</li>
               ))}
             </ul>
+            {project.architecture && (
+              <>
+                <h4>AI Architecture</h4>
+                <p>{project.architecture.summary}</p>
+                <ol className="arch-pipeline">
+                  {project.architecture.pipeline.map((step, i) => (
+                    <li key={step}>
+                      <span className="arch-step-num">{i + 1}</span>
+                      {step}
+                    </li>
+                  ))}
+                </ol>
+                {project.architecture.weights && (
+                  <div className="arch-weights">
+                    {project.architecture.weights.map((w) => (
+                      <div className="arch-weight" key={w.label}>
+                        <div className="arch-weight-head">
+                          <span>{w.label}</span>
+                          <span className="arch-weight-val">{w.value}%</span>
+                        </div>
+                        <div className="arch-weight-bar">
+                          <span style={{ width: `${w.value}%` }} />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+                {project.architecture.note && <p>{project.architecture.note}</p>}
+              </>
+            )}
             <h4>Tech Stack</h4>
             <div className="tech-tags">
               {(project.detailTech || project.tech).map((t) => (

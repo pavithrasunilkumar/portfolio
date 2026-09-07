@@ -1,6 +1,8 @@
 import React from 'react';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { AnimatePresence } from 'framer-motion';
 import { ThemeProvider } from './context/ThemeContext';
+import Preloader from './components/Preloader';
 import Layout from './components/Layout';
 import Home from './pages/Home';
 import ProjectsPage from './pages/ProjectsPage';
@@ -18,8 +20,15 @@ function ScrollToTopOnNav() {
 }
 
 function App() {
+  const [booting, setBooting] = React.useState(true);
+
   return (
     <ThemeProvider>
+      <AnimatePresence>
+        {booting && (
+          <Preloader key="preloader" onDone={() => setBooting(false)} />
+        )}
+      </AnimatePresence>
       <BrowserRouter>
         <ScrollToTopOnNav />
         <Routes>

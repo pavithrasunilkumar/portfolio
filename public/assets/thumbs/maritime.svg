@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+      <defs><defs><pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse">
+      <path d="M 26 0 L 0 0 0 26" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+    </pattern></defs><rect width="800" height="500" fill="url(#grid)"/></defs>
+      
+      <radialGradient id="g1" cx="50%" cy="50%" r="55%"><stop offset="0%" stop-color="#e0304a" stop-opacity=".28"/><stop offset="100%" stop-color="#e0304a" stop-opacity="0"/></radialGradient>
+      <rect width="800" height="500" fill="#0f0609"/>
+      <rect width="800" height="500" fill="url(#g1)"/>
+    
+      <rect width="800" height="500" fill="url(#grid)" opacity="0.6"/>
+      <g transform="translate(400,250) scale(5.2)" opacity="0.9">
+      <path d="M-30 10h60l-8 18h-44z" stroke="#f3ebd6" stroke-opacity="0.55" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M-4 10V-24l24 14z" stroke="#f3ebd6" stroke-opacity="0.55" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="0" cy="-6" r="14" stroke="#ff8a96" stroke-opacity="0.85" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/>
+      <circle cx="0" cy="-6" r="24" stroke="#ff8a96" stroke-opacity="0.85" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.35"/>
+    </g>
+    </svg>

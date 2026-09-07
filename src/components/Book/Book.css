@@ -1,0 +1,165 @@
+/* =========================================================
+   <Book /> — premium 3D opening-book component
+   Scoped with a `pj-book-` prefix so it can be dropped into
+   any existing project without colliding with global styles.
+   ========================================================= */
+
+.pj-book-wrap {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.pj-book-stage {
+  /* ---- size + aspect ratios, derived from the two source images ----
+     closed cover : 550 x 740  -> ratio 0.7432
+     opened spread: 1118 x 756 -> ratio 1.4788 (~2x the closed width)
+     Only --pj-book-h needs tuning for responsiveness; everything
+     else is derived so the images are never distorted. */
+  --pj-book-h: clamp(340px, 46vw, 620px);
+  --pj-closed-w: calc(var(--pj-book-h) * 0.7432);
+  --pj-open-w: calc(var(--pj-book-h) * 1.4788);
+
+  position: relative;
+  width: var(--pj-open-w);
+  max-width: 100%;
+  height: var(--pj-book-h);
+  perspective: 2400px;
+  -webkit-perspective: 2400px;
+}
+
+.pj-book {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+}
+
+.pj-book:focus-visible {
+  outline: 2px solid var(--pj-book-focus, #e0304a);
+  outline-offset: 8px;
+  border-radius: 10px;
+}
+
+/* ---- the fully-opened spread, always present, revealed as the
+   cover rotates away ---- */
+.pj-spread {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.5);
+  will-change: opacity, transform;
+}
+.pj-spread img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+
+/* ---- the front cover: a hinged panel positioned so its own left
+   edge sits exactly on the book's spine line ---- */
+.pj-cover {
+  position: absolute;
+  top: 0;
+  left: calc((var(--pj-open-w) - var(--pj-closed-w)) / 2);
+  width: var(--pj-closed-w);
+  height: 100%;
+  transform-style: preserve-3d;
+  transform-origin: left center;
+  will-change: transform;
+}
+
+.pj-cover-face,
+.pj-cover-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.pj-cover-face {
+  box-shadow:
+    0 22px 45px -12px rgba(0, 0, 0, 0.55),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+.pj-cover-face img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+/* faint page-edge strip along the fore-edge (right side) of the
+   cover, a cheap but effective thickness cue */
+.pj-cover-face::after {
+  content: '';
+  position: absolute;
+  top: 1.5%;
+  right: 0;
+  bottom: 1.5%;
+  width: 3px;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 250, 235, 0.15) 0%,
+    rgba(255, 250, 235, 0.55) 50%,
+    rgba(255, 250, 235, 0.15) 100%
+  );
+}
+
+/* the inside-cover face, only seen once the cover has rotated
+   past ~90deg */
+.pj-cover-back {
+  transform: rotateY(180deg);
+  background: transparent;
+}
+
+/* ---- contact shadow beneath the whole book ---- */
+.pj-book-shadow {
+  position: absolute;
+  left: 50%;
+  bottom: -18px;
+  width: 62%;
+  height: 26px;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.45), transparent 72%);
+  filter: blur(7px);
+  pointer-events: none;
+  transition: width 0.5s ease, opacity 0.5s ease, filter 0.5s ease;
+}
+.pj-book-shadow.is-open {
+  width: 92%;
+  opacity: 0.85;
+  filter: blur(10px);
+}
+
+.pj-book-caption {
+  margin-top: 1.1rem;
+  text-align: center;
+  font-size: 0.78rem;
+  letter-spacing: 0.03em;
+  color: var(--pj-book-caption-color, rgba(255, 255, 255, 0.5));
+}
+
+@media (max-width: 560px) {
+  .pj-book-stage {
+    --pj-book-h: clamp(190px, 59vw, 320px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pj-book-shadow {
+    transition: opacity 0.2s ease;
+  }
+}

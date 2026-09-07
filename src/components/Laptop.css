@@ -1,0 +1,317 @@
+/* =========================================================
+   <Laptop /> — CSS-3D laptop mockup with mouse-tracked tilt
+   Scoped with a `lap-` prefix to avoid colliding with the rest
+   of the site's styles.
+   ========================================================= */
+
+.lap-stage {
+  position: relative;
+  width: clamp(460px, 44vw, 820px);
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: 0;
+  perspective: 2200px;
+  -webkit-perspective: 2200px;
+  padding-bottom: 6%;
+}
+
+/* ---- ground glow + soft reflection ---- */
+.lap-ambient {
+  position: absolute;
+  left: 50%;
+  bottom: 2%;
+  width: 96%;
+  height: 60%;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse at center, rgba(224, 48, 74, 0.4), transparent 68%);
+  filter: blur(34px);
+  pointer-events: none;
+  z-index: 0;
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  opacity: 0.8;
+}
+.lap-stage.is-hovering .lap-ambient {
+  opacity: 1;
+  transform: translateX(-50%) scale(1.1);
+}
+.lap-reflection {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  bottom: -2%;
+  height: 42%;
+  transform: scaleY(-1);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.32), transparent 78%);
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.32), transparent 78%);
+  opacity: 0.5;
+  pointer-events: none;
+  z-index: 0;
+  filter: blur(1px);
+}
+
+.lap-tilt {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 0.6s cubic-bezier(0.16, 0.84, 0.44, 1);
+}
+
+/* =========================================================
+   SCREEN / LID
+   ========================================================= */
+.lap-screen {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 11.2;
+  border-radius: 15px 15px 3px 3px;
+  padding: 3.2% 3.2% 4.2%;
+  background: linear-gradient(150deg, #4a4d53 0%, #232427 40%, #0a0a0b 100%);
+  box-shadow:
+    0 50px 90px -30px rgba(0, 0, 0, 0.7),
+    0 0 0 1px rgba(255, 255, 255, 0.07) inset,
+    0 2px 0 rgba(255, 255, 255, 0.14) inset;
+  transform-style: preserve-3d;
+}
+/* bright rim along the top edge, catching key light */
+.lap-screen::before {
+  content: '';
+  position: absolute;
+  top: 1px;
+  left: 10%;
+  right: 10%;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+  border-radius: 999px;
+}
+/* red rim light hugging the outer edge of the lid */
+.lap-screen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(180deg, rgba(224, 48, 74, 0.55) 0%, rgba(224, 48, 74, 0.05) 30%, rgba(224, 48, 74, 0.05) 70%, rgba(224, 48, 74, 0.55) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.7;
+}
+.lap-camera {
+  position: absolute;
+  top: 1.1%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #3a3f44, #050506 70%);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06);
+  z-index: 4;
+}
+.lap-screen-edge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 1.6%;
+  height: 100%;
+  transform-origin: left center;
+  transform: rotateY(90deg);
+  background: linear-gradient(90deg, #2c2f33, #0a0a0b 85%);
+  border-radius: 0 6px 6px 0;
+}
+
+.lap-display {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 5px;
+  overflow: hidden;
+  background: radial-gradient(120% 100% at 50% 0%, #17181b 0%, #08090a 70%);
+}
+.lap-display img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 6%;
+  filter: brightness(0.97) contrast(1.04);
+}
+/* diagonal glass reflection sweeping the screen */
+.lap-display::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    rgba(255, 255, 255, 0.12) 0%,
+    rgba(255, 255, 255, 0.03) 20%,
+    transparent 42%,
+    transparent 100%
+  );
+  pointer-events: none;
+  z-index: 2;
+}
+.lap-display .lap-vignette {
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 -14px 34px 6px rgba(0, 0, 0, 0.5), inset 0 20px 30px -14px rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+  z-index: 2;
+}
+.lap-screen-glow {
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  box-shadow: 0 0 0 0 rgba(224, 48, 74, 0);
+  pointer-events: none;
+  transition: box-shadow 0.5s ease;
+  z-index: 3;
+}
+.lap-stage.is-hovering .lap-screen-glow {
+  box-shadow: 0 0 46px 4px rgba(224, 48, 74, 0.4);
+}
+
+/* =========================================================
+   HINGE
+   ========================================================= */
+.lap-hinge-wrap{
+  position: relative;
+  width: 96%;
+  margin: 0 auto;
+  height: 1.4%;
+  transform-style: preserve-3d;
+}
+.lap-hinge {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #3a3c40, #0a0a0b 60%, #030303);
+  border-radius: 2px;
+  box-shadow: 0 1px 0 rgba(255,255,255,.08) inset;
+}
+
+/* =========================================================
+   BASE / KEYBOARD DECK — a true 3D trapezoid via rotateX
+   ========================================================= */
+.lap-base {
+  position: relative;
+  width: 100%;
+  height: clamp(70px, 15vw, 190px);
+  margin: 0 auto;
+  transform-origin: top center;
+  transform: rotateX(64deg);
+  transform-style: preserve-3d;
+}
+.lap-base-top {
+  position: absolute;
+  inset: 0;
+  border-radius: 0 0 14px 14px;
+  background: linear-gradient(180deg, #5a5d63 0%, #2e3033 35%, #16171a 100%);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.18) inset,
+    0 0 40px rgba(0,0,0,.3) inset;
+  overflow: hidden;
+}
+/* red rim along the outer edge of the deck (matches lid) */
+.lap-base-top::after{
+  content:'';
+  position:absolute; inset:0;
+  border-radius:inherit;
+  padding:1px;
+  background: linear-gradient(180deg, rgba(224,48,74,.05) 0%, rgba(224,48,74,.5) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events:none;
+  opacity:.65;
+}
+
+.lap-keyboard {
+  position: absolute;
+  top: 10%;
+  left: 6%;
+  right: 6%;
+  height: 52%;
+  display: grid;
+  grid-template-rows: repeat(4, 1fr);
+  gap: 6%;
+  padding: 3% 2%;
+  border-radius: 4px;
+  background: #0e0f11;
+  box-shadow: 0 0 0 1px rgba(0,0,0,.4) inset;
+}
+.lap-key-row {
+  display: grid;
+  grid-template-columns: repeat(14, 1fr);
+  gap: 4%;
+}
+.lap-key {
+  border-radius: 2px;
+  background: #1c1d20;
+  box-shadow:
+    0 0 3px 0.5px rgba(224, 48, 74, 0.35),
+    0 1px 0 rgba(255, 255, 255, 0.05) inset;
+}
+
+.lap-trackpad {
+  position: absolute;
+  bottom: 8%;
+  left: 36%;
+  right: 36%;
+  height: 26%;
+  border-radius: 5px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.015));
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+}
+.lap-trackpad::after{
+  content:'';
+  position:absolute; left:50%; bottom:6%; transform:translateX(-50%);
+  width:14%; height:3px; border-radius:2px;
+  background:rgba(255,255,255,.12);
+}
+
+.lap-base-front-edge {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 14px;
+  transform: translateY(100%) rotateX(-90deg);
+  transform-origin: top;
+  background: linear-gradient(180deg, #3a3c40, #0d0d0e 70%);
+  border-radius: 0 0 12px 12px;
+  box-shadow: 0 6px 18px rgba(224,48,74,.18);
+}
+.lap-base-edge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 1.4%;
+  height: 100%;
+  transform-origin: left center;
+  transform: rotateY(90deg);
+  background: linear-gradient(90deg, #3a3d42, #0d0d0e 85%);
+}
+
+/* ---- responsive ---- */
+@media (max-width: 980px) {
+  .lap-stage {
+    width: clamp(300px, 62vw, 480px);
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+@media (max-width: 560px) {
+  .lap-stage {
+    width: clamp(240px, 82vw, 360px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lap-tilt {
+    transition: none;
+  }
+}

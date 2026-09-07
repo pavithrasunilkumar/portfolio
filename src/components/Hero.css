@@ -1,0 +1,171 @@
+/* =========================================================
+   HERO v2 — inspired by the reference prototype
+   Scoped with a `hv2-` prefix so it layers cleanly on top of
+   the site's existing `.hero` / `.hero-inner--split` grid.
+   ========================================================= */
+
+.hv2-eyebrow-row{
+  display:flex;align-items:center;gap:.9rem;margin-bottom:1.6rem;
+}
+.hv2-eyebrow-line{width:34px;height:1.5px;background:var(--accent);flex-shrink:0;}
+.hv2-eyebrow-text{
+  font-family:var(--font-mono);font-size:.74rem;letter-spacing:.14em;
+  color:var(--text-faint);text-transform:uppercase;min-width:0;
+}
+
+.hv2-headline{
+  font-family:var(--font-display);font-weight:700;
+  font-size:clamp(2.6rem,5.4vw,4.4rem);line-height:1.04;letter-spacing:-.02em;
+  margin:0 0 1.3rem;
+}
+.hv2-headline .hv2-accent{
+  background:linear-gradient(90deg,var(--accent),var(--accent-2));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+
+.hv2-lede{
+  color:var(--text-dim);font-size:.9rem;line-height:1.6;max-width:52ch;margin:0 0 2rem;
+}
+.hv2-lede p{margin:0 0 1rem;}
+.hv2-lede p:last-child{margin-bottom:0;}
+.hv2-lede strong{color:var(--text);font-weight:600;}
+
+.hv2-fact-row{
+  display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.9rem;
+}
+.hv2-fact-pill{
+  display:flex;align-items:center;gap:.45rem;
+  padding:.42rem .85rem;border-radius:999px;
+  border:1px solid var(--border);background:var(--surface-2);
+  font-size:.78rem;color:var(--text-dim);
+}
+.hv2-fact-pill svg{color:var(--accent);flex-shrink:0;}
+.hv2-fact-pill strong{color:var(--text);font-weight:600;}
+
+.hv2-cta-row{display:flex;flex-wrap:wrap;gap:1rem;margin-bottom:1.8rem;}
+.hv2-btn{
+  display:inline-flex;align-items:center;gap:.6rem;
+  padding:.9rem 1.6rem;border-radius:999px;font-size:.92rem;font-weight:600;
+  transition:transform .25s var(--ease),box-shadow .25s,border-color .25s,background .25s;
+}
+.hv2-btn:active{transform:scale(.97);}
+.hv2-btn--primary{
+  border:1.5px solid var(--accent);color:var(--text);background:transparent;
+  box-shadow:0 0 0 0 rgba(224,48,74,0);
+}
+.hv2-btn--primary:hover{
+  background:var(--accent-soft);box-shadow:0 8px 30px -6px rgba(224,48,74,.55);transform:translateY(-2px);
+}
+.hv2-btn--ghost{
+  border:1.5px solid var(--border-strong);color:var(--text);background:var(--surface-2);
+}
+.hv2-btn--ghost:hover{border-color:var(--text-dim);transform:translateY(-2px);}
+.hv2-btn svg{transition:transform .25s var(--ease);}
+.hv2-btn:hover svg{transform:translate(2px,-2px);}
+
+.hv2-social-row{display:flex;flex-wrap:wrap;gap:.6rem;}
+
+/* ---- right column: portrait with glow ring + side flourishes ---- */
+.hv2-photo-stage{
+  position:relative;
+  width:min(440px,90%);
+  margin:0 auto;
+  display:flex;justify-content:center;
+}
+.hv2-glow-ring{
+  position:absolute;
+  left:50%;top:6%;
+  width:104%;aspect-ratio:1/1;
+  transform:translateX(-50%);
+  border-radius:50%;
+  border:1px solid var(--border);
+  background:radial-gradient(circle at 50% 40%, var(--accent-soft), transparent 68%);
+  pointer-events:none;
+  z-index:0;
+}
+.hv2-photo-frame{
+  position:relative;z-index:1;width:100%;
+  display:flex;justify-content:center;align-items:flex-end;
+}
+.hv2-photo-frame img{
+  width:100%;height:auto;max-height:66vh;object-fit:contain;object-position:bottom center;
+  filter:drop-shadow(0 30px 45px rgba(0,0,0,.5));
+}
+.hv2-signature{
+  position:absolute;z-index:2;right:-4%;top:24%;
+  font-family:'Caveat',cursive;font-size:clamp(1.4rem,2.6vw,2rem);
+  color:var(--text);line-height:1.15;text-align:left;
+  transform:rotate(-3deg);
+}
+.hv2-signature-underline{
+  display:block;width:70%;height:2px;margin-top:.2rem;
+  background:linear-gradient(90deg,var(--accent),transparent);
+  border-radius:2px;
+}
+.hv2-vertical-rail{
+  position:absolute;right:-8%;top:5%;bottom:5%;z-index:2;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:.9rem;pointer-events:none;
+}
+.hv2-vertical-text{
+  writing-mode:vertical-rl;text-orientation:mixed;
+  font-family:var(--font-mono);font-size:.7rem;font-weight:500;
+  letter-spacing:.34em;text-transform:uppercase;
+  color:var(--text-dim);white-space:nowrap;
+}
+.hv2-vertical-text i{
+  font-style:normal;color:var(--accent);
+  padding:.55em 0;font-size:.9em;
+}
+.hv2-vertical-line{
+  flex:1 1 auto;width:1px;min-height:26px;
+  background:linear-gradient(180deg,transparent,var(--border-strong));
+}
+.hv2-vertical-rail .hv2-vertical-line:last-child{
+  background:linear-gradient(0deg,transparent,var(--border-strong));
+}
+
+/* ---- bottom strip: scroll cue / tags / philosophy ---- */
+.hv2-bottom-strip{
+  position:relative;z-index:1;
+  max-width:1180px;margin:3.2rem auto 0;width:100%;
+  padding:1.4rem clamp(1.25rem,4vw,3rem) 0;
+  display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;
+  border-top:1px solid var(--border);
+}
+.hv2-scroll{
+  display:flex;flex-direction:column;gap:.35rem;
+  font-family:var(--font-mono);font-size:.72rem;letter-spacing:.06em;color:var(--text-faint);
+  text-decoration:none;
+}
+.hv2-scroll svg{animation:hv2Bob 2.2s ease-in-out infinite;color:var(--text-faint);}
+@keyframes hv2Bob{0%,100%{transform:translateY(0);}50%{transform:translateY(5px);}}
+
+.hv2-tags{display:flex;flex-wrap:wrap;gap:1.4rem;justify-content:center;}
+.hv2-tag{
+  font-family:var(--font-mono);font-size:.72rem;letter-spacing:.08em;color:var(--text-dim);
+  white-space:nowrap;
+}
+.hv2-tag span{color:var(--accent);}
+
+.hv2-philosophy{
+  display:flex;align-items:center;gap:.6rem;text-align:right;
+  font-family:var(--font-mono);font-size:.7rem;letter-spacing:.05em;color:var(--text-faint);
+  line-height:1.5;
+}
+.hv2-philosophy-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px 0 rgba(224,48,74,.7);flex-shrink:0;}
+
+@media (max-width:980px){
+  .hv2-signature,.hv2-vertical-rail{display:none;}
+  .hv2-glow-ring{width:88%;}
+  .hv2-bottom-strip{justify-content:center;text-align:center;}
+  .hv2-philosophy{text-align:center;}
+}
+@media (max-width:560px){
+  .hv2-fact-row,.hv2-cta-row,.hv2-social-row{justify-content:center;}
+  .hv2-tags{gap:.9rem 1rem;}
+  .hv2-eyebrow-text{font-size:.64rem;letter-spacing:.1em;}
+}
+@media (prefers-reduced-motion: reduce){
+  .hv2-scroll svg{animation:none;}
+}

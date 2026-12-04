@@ -201,6 +201,14 @@ button{font-family:inherit;cursor:pointer;}
 .dock-label-mobile{display:none;}
 
 .nav-actions{display:flex;align-items:center;gap:1.1rem;}
+.tour-replay-btn{
+  width:36px;height:36px;border-radius:50%;
+  border:1px solid var(--border);background:var(--surface-2);
+  color:var(--text-dim);display:flex;align-items:center;justify-content:center;
+  transition:border-color .25s,color .25s,transform .3s var(--ease);
+}
+.tour-replay-btn:hover{border-color:var(--accent);color:var(--accent);transform:rotate(-16deg);}
+.tour-replay-btn svg{width:16px;height:16px;}
 .theme-toggle{
   width:36px;height:36px;border-radius:50%;
   border:1px solid var(--border);background:var(--surface-2);

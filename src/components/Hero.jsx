@@ -1,10 +1,12 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import HangingPass from './HangingPass';
 import './Hero.css';
 
 export default function Hero() {
   return (
     <header className="hero" id="home">
+      <HangingPass />
       <div className="hero-inner--split">
         <div className="hero-col-text">
           <div className="hv2-eyebrow-row">
@@ -100,23 +102,7 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="hero-col-photo">
-          <div className="hv2-photo-stage">
-            <div className="hv2-glow-ring" aria-hidden="true" />
-
-            <div className="hv2-vertical-rail" aria-hidden="true">
-              <span className="hv2-vertical-line" />
-              <span className="hv2-vertical-text">
-                AI<i>×</i>PRODUCTS<i>×</i>PEOPLE
-              </span>
-              <span className="hv2-vertical-line" />
-            </div>
-
-            <div className="hv2-photo-frame">
-              <img src="/assets/pavithra-hero-v2.webp" alt="Pavithra Sunilkumar" draggable={false} />
-            </div>
-          </div>
-        </div>
+        <div className="hero-col-photo" />
       </div>
 
       <div className="hv2-bottom-strip">

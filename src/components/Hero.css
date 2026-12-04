@@ -91,6 +91,69 @@
   width:100%;height:auto;max-height:66vh;object-fit:contain;object-position:bottom center;
   filter:drop-shadow(0 30px 45px rgba(0,0,0,.5));
 }
+/* ---- animated tag orbit (replaces portrait) ---- */
+.hv2-orbit{
+  position:relative;z-index:1;width:100%;aspect-ratio:1/1;
+  display:flex;align-items:center;justify-content:center;
+}
+.hv2-orbit-ring{
+  position:absolute;border-radius:50%;
+  border:1px dashed var(--border-strong);
+  animation:hv2Spin var(--dur) linear infinite;
+}
+.hv2-orbit-ring--outer{inset:2%;--dur:38s;--r:50%;}
+.hv2-orbit-ring--inner{inset:24%;--dur:26s;animation-direction:reverse;}
+@keyframes hv2Spin{to{transform:rotate(360deg);}}
+@keyframes hv2Unspin{to{transform:rotate(-360deg);}}
+
+.hv2-orbit-slot{
+  position:absolute;left:50%;top:50%;width:0;height:0;
+  transform:rotate(var(--a));
+}
+/* push the tag out to the ring edge, then undo rotation so text stays upright */
+.hv2-orbit-ring--outer .hv2-orbit-slot{--d:calc(min(440px,90vw) * .48);}
+.hv2-orbit-ring--inner .hv2-orbit-slot{--d:calc(min(440px,90vw) * .26);}
+.hv2-orbit-tag{
+  position:absolute;left:0;top:0;
+  transform:translate(var(--d),0) rotate(calc(var(--a) * -1));
+  display:block;
+}
+.hv2-orbit-tag{
+  font-family:var(--font-mono);font-size:.78rem;letter-spacing:.1em;white-space:nowrap;
+  color:var(--text);padding:.45rem .8rem;border-radius:999px;
+  background:var(--surface-2);border:1px solid var(--border-strong);
+  box-shadow:0 8px 24px -10px rgba(0,0,0,.5);
+  translate:-50% -50%;
+}
+.hv2-orbit-tag span{color:var(--accent);}
+.hv2-orbit-tag--sm{font-size:.66rem;padding:.32rem .65rem;color:var(--text-dim);}
+/* counter-rotate the label wrapper so it stays horizontal while the ring spins */
+.hv2-orbit-ring .hv2-orbit-tag{animation:hv2Counter var(--dur) linear infinite;}
+.hv2-orbit-ring--inner .hv2-orbit-tag{animation-direction:reverse;}
+@keyframes hv2Counter{
+  from{transform:translate(var(--d),0) rotate(calc(var(--a) * -1));}
+  to{transform:translate(var(--d),0) rotate(calc(var(--a) * -1 - 360deg));}
+}
+
+.hv2-orbit-core{
+  position:relative;width:34%;aspect-ratio:1/1;border-radius:50%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15rem;
+  background:radial-gradient(circle at 35% 30%, var(--accent-soft), var(--surface-2) 70%);
+  border:1.5px solid var(--accent);
+  box-shadow:0 0 40px -6px rgba(224,48,74,.55);
+}
+.hv2-orbit-mono{
+  font-family:var(--font-mono);font-weight:700;font-size:clamp(1.6rem,4vw,2.4rem);
+  letter-spacing:.04em;color:var(--text);
+}
+.hv2-orbit-sub{font-family:var(--font-mono);font-size:.62rem;letter-spacing:.08em;color:var(--accent);}
+.hv2-orbit-pulse{
+  position:absolute;inset:0;border-radius:50%;border:1px solid var(--accent);
+  animation:hv2Pulse 3.2s ease-out infinite;pointer-events:none;
+}
+.hv2-orbit-pulse--2{animation-delay:1.6s;}
+@keyframes hv2Pulse{0%{transform:scale(1);opacity:.7;}100%{transform:scale(1.9);opacity:0;}}
+
 .hv2-signature{
   position:absolute;z-index:2;right:-4%;top:24%;
   font-family:'Caveat',cursive;font-size:clamp(1.4rem,2.6vw,2rem);
@@ -168,4 +231,5 @@
 }
 @media (prefers-reduced-motion: reduce){
   .hv2-scroll svg{animation:none;}
+  .hv2-orbit-ring,.hv2-orbit-ring .hv2-orbit-tag,.hv2-orbit-pulse{animation:none;}
 }

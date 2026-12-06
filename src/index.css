@@ -833,7 +833,10 @@ button{font-family:inherit;cursor:pointer;}
   content:'';position:absolute;left:5px;top:8px;bottom:8px;width:2px;
   background-image:linear-gradient(var(--border-strong) 60%, transparent 40%);
   background-size:2px 12px;background-repeat:repeat-y;
+  animation:eduFlow .8s linear infinite;
 }
+@keyframes eduFlow{to{background-position:0 12px;}}
+@media (prefers-reduced-motion:reduce){.edu-map::before{animation:none;}}
 .edu-node{position:relative;padding-bottom:2.6rem;}
 .edu-node:last-child{padding-bottom:0;}
 .edu-node::before{

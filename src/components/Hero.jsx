@@ -9,15 +9,10 @@ export default function Hero() {
       <HangingPass />
       <div className="hero-inner--split">
         <div className="hero-col-text">
-          <div className="hv2-eyebrow-row">
-            <span className="hv2-eyebrow-line" />
-            <span className="hv2-eyebrow-text">CSE (AI &amp; Data Science) · Final Year · MIT-WPU</span>
-          </div>
-
           <h1 className="hv2-headline">
-            Pavithra
+            <span className="hv2-accent">Pavithra</span>
             <br />
-            <span className="hv2-accent">Sunilkumar</span>
+            Sunilkumar
           </h1>
 
           <div className="hv2-lede">

@@ -32,7 +32,7 @@ export default function ProjectsPage() {
         <div className="section-inner">
           <div className="project-grid project-grid--all">
             {ALL_KEYS.map((key) => (
-              <ProjectCard project={PROJECTS[key]} variant="transparent" key={key} />
+              <ProjectCard project={PROJECTS[key]} key={key} />
             ))}
           </div>
         </div>

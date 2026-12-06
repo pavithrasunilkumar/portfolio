@@ -146,7 +146,6 @@ export default function Nav() {
                   key={link.id}
                   to="/projects"
                   className={`dock-item ${isActive ? 'active' : ''}`}
-                  data-tour={link.id}
                   onClick={() => setMobileOpen(false)}
                 >
                   <span className="dock-icon">{link.icon}</span>
@@ -160,7 +159,6 @@ export default function Nav() {
                 key={link.id}
                 href={`/#${link.id}`}
                 className={`dock-item ${isActive ? 'active' : ''}`}
-                data-tour={link.id}
                 onClick={(e) => handleSectionClick(e, link.id)}
               >
                 <span className="dock-icon">{link.icon}</span>
@@ -172,17 +170,6 @@ export default function Nav() {
         </div>
 
         <div className="nav-actions">
-          <button
-            className="tour-replay-btn"
-            id="tourReplay"
-            aria-label="Take a tour of the site"
-            onClick={() => window.dispatchEvent(new Event('portfolio:start-tour'))}
-          >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <circle cx="12" cy="12" r="10" />
-              <path d="M16.24 7.76l-2.12 6.36-6.36 2.12 2.12-6.36 6.36-2.12z" />
-            </svg>
-          </button>
           <button
             className={`theme-toggle ${pressAnim ? 'liquid-press' : ''}`}
             id="themeToggle"

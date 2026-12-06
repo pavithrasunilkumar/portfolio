@@ -23,15 +23,17 @@
   font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
 }
 .hp-back{transform:rotateY(180deg);align-items:stretch;}
-.hp-name{font-weight:700;font-size:calc(var(--cw)*.075);letter-spacing:-.03em;margin:0;text-align:center;}
+.hp-name{white-space:nowrap;font-weight:700;font-size:calc(var(--cw)*.082);line-height:1.05;letter-spacing:-.03em;margin:0;text-align:center;}
 .hp-mark{
-  position:relative;flex:1;min-height:0;width:84%;margin:4% 0;display:grid;place-items:center;
+  position:relative;flex:1;min-height:0;width:84%;margin:0 0 6%;display:grid;place-items:center;
 }
 .hp-mark img{
   width:100%;height:100%;object-fit:cover;object-position:50% 22%;
   border-radius:calc(var(--cw)*.09);pointer-events:none;
 }
 .hp-back .hp-mark{width:100%;}
+.hp-front{padding:5% 5% 6%;}
+.hp-front .hp-mark{width:100%;margin-bottom:5%;}
 .hp-mark span{
   position:relative;font-weight:700;font-size:calc(var(--cw)*.34);letter-spacing:-.05em;color:#111;
   background:#F3F3F3;padding:0 .12em;border-radius:12px;

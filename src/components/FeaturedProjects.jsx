@@ -9,14 +9,10 @@ export default function FeaturedProjects() {
       <div className="section-inner">
         <div className="section-head-row">
           <div>
-            <p className="eyebrow mono">SELECTED WORK</p>
             <h2 className="section-title" style={{ marginBottom: 0 }}>
-              Projects with <em>purpose.</em>
+              Projects with <em style={{ color: 'var(--accent)' }}>purpose.</em>
             </h2>
           </div>
-          <p className="section-head-note">
-            Four builds that best represent how I think, AI-first, data-grounded, and shipped end to end.
-          </p>
         </div>
 
         <div className="project-grid project-grid--four">

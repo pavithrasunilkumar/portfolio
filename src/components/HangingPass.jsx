@@ -217,11 +217,10 @@ export default function HangingPass() {
           >
             <div className="hp-flip" ref={flipRef}>
               <div className="hp-face hp-front">
-                <p className="hp-name">Pavithra Sunilkumar</p>
                 <div className="hp-mark">
                   <img src="/assets/id-photo.jpg" alt="Pavithra Sunilkumar" draggable={false} />
                 </div>
-                <p className="hp-title">AI, Data &amp; Product</p>
+                <p className="hp-name">Pavithra Sunilkumar</p>
                 <div className="hp-city">Pune, India</div>
               </div>
               <div className="hp-face hp-back">
@@ -230,7 +229,7 @@ export default function HangingPass() {
                   <div className="hp-dots hp-dots--full" />
                   <span>PS</span>
                 </div>
-                <p className="hp-title">Data, Design &amp; Intelligence</p>
+                <p className="hp-title">AI, Data &amp; Product</p>
                 <div className="hp-city">Pune, India</div>
               </div>
             </div>

@@ -1,13 +1,10 @@
 import React, { useEffect, useRef } from 'react';
-import { useNavigate, useLocation } from 'react-router-dom';
 import { useTheme } from '../context/ThemeContext';
 
 export default function Reveal() {
   const stageRef = useRef(null);
   const cursorDotRef = useRef(null);
   const maskRef = useRef(null);
-  const navigate = useNavigate();
-  const location = useLocation();
   const { theme } = useTheme();
   const topImage = theme === 'light' ? '/assets/reveal-top-light.webp' : '/assets/reveal-top.webp';
 
@@ -103,15 +100,6 @@ export default function Reveal() {
     };
   }, []);
 
-  const goToWork = (e) => {
-    e.preventDefault();
-    if (location.pathname === '/') {
-      document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' });
-    } else {
-      navigate('/#work');
-    }
-  };
-
   return (
     <section className="reveal-section" id="tagline-cta">
       <div className="section-inner reveal-caption">
@@ -127,6 +115,8 @@ export default function Reveal() {
         <div className="reveal-cursor-dot" ref={cursorDotRef} />
       </div>
 
+      <p className="reveal-note">Move your cursor over the image to see how I give colour to my ideas</p>
+
       <svg className="reveal-defs">
         <defs>
           <filter id="revealTornEdge" x="-60%" y="-60%" width="220%" height="220%">
@@ -139,14 +129,6 @@ export default function Reveal() {
         </defs>
       </svg>
 
-      <div className="reveal-hint-wrap">
-        <a href="/#work" className="reveal-hint" onClick={goToWork}>
-          <span className="reveal-hint-track">
-            <span className="reveal-hint-dot"></span>
-          </span>
-          <span className="reveal-hint-label">Scroll to see what I've built</span>
-        </a>
-      </div>
     </section>
   );
 }

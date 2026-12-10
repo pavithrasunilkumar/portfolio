@@ -70,6 +70,71 @@ export const PROJECTS = {
     category: 'AI · Full-Stack',
     featured: true,
   },
+  sahaai: {
+    key: 'sahaai',
+    name: 'SahaAI',
+    cat: 'AI/ML',
+    tag: 'Household Workforce Platform',
+    tagline:
+      'Find, book, pay and trust domestic help in English, Hindi and Marathi, with a swipe feed that learns, an AI assistant that books for you, and fake reviews filtered out.',
+    detailTagline: 'The house-help search in your language, from first swipe to salary paid, with AI keeping everyone honest.',
+    tech: ['Agentic AI', 'RAG', 'React', 'Node.js'],
+    detailTech: [
+      'React 18',
+      'Vite',
+      'Capacitor (Android)',
+      'PWA',
+      'Node.js',
+      'Express 5',
+      'MongoDB',
+      'Mongoose',
+      'JWT',
+      'Razorpay',
+      'Server-Sent Events',
+      'TypeScript',
+      'LangChain',
+      'Groq (gpt-oss-120b)',
+      'Hybrid RAG (BM25 + MiniLM + RRF)',
+      'Transformers.js',
+      'GBDT',
+      'Python',
+      'Docker',
+    ],
+    github: 'https://github.com/SahaAI-Team/SahaAI',
+    overview:
+      'SahaAI is an AI-powered platform that connects households with domestic workers, maids, cooks, babysitters, caregivers and drivers, and handles everything that usually goes wrong after the first phone call: agreeing a fair price, tracking attendance, paying salary, and knowing whether a review can be trusted. It runs as a web app, an installable PWA and a native Android app, in English, Hindi and Marathi. Built as a group capstone project, where I built the entire AI layer (the tool-calling agent, hybrid RAG, recommender, NLP triage and fake-review models) along with the complete frontend across web, PWA and Android.',
+    problem:
+      'Domestic help in India still runs on word of mouth, cash and memory. There is no way to compare workers outside your circle, prices are agreed over the phone and disputed later, attendance lives in a notebook, salary is paid in cash with no record, open-platform reviews are easy to fake, and most apps are in English even though the worker is the person most affected. SahaAI closes that loop: swipe, book, mark attendance, calculate salary live, pay, review, and let a trust score feed back into who gets recommended next.',
+    features: [
+      'Swipe-based discovery ranked by a GBDT model over 14 features, including taste similarity and collaborative filtering, with reserved exploration slots so new workers are not buried',
+      'Worker-set pricing with household counter-offers that the worker must accept, with the deposit returned to the wallet if declined',
+      'Tool-calling AI assistant with 19 tools that finds workers, books, files complaints and checks the wallet, by text or voice, in three languages',
+      'Two-step confirmation for money and bookings, so the assistant only acts on an explicit yes to exactly what it previewed',
+      'Hybrid RAG over SahaAI’s own documents (BM25 + embeddings fused with Reciprocal Rank Fusion) so help answers are grounded, not invented',
+      'Live salary from attendance, with owner-marked days, worker requests, paid leaves and real-time updates over Server-Sent Events',
+      'Wallet with Razorpay top-ups, locked deposits, UPI/card/cash salary payments and worker payouts',
+      'NLP triage of every review and complaint (category, sentiment, severity) with an LLM second opinion on serious cases, plus an AI-triaged admin desk',
+      'Fake-review detector using 12 behavioural features, feeding a 0–100 reliability score that decides who rises in the feed',
+      'Security and guardrails: JWT with rotating refresh tokens, role-checked tools, prompt-injection boundaries, PII masking, moderation and rate limiting',
+    ],
+    architecture: {
+      summary:
+        'SahaAI runs as three cooperating services over one MongoDB database, closing a trust loop from discovery to reliability score:',
+      pipeline: [
+        'Swipe Feed (Learned Ranker)',
+        'Booking & Negotiation',
+        'Attendance & Live Salary',
+        'Wallet & Payments',
+        'Review & Complaint NLP',
+        'Reliability Score',
+      ],
+      note: 'A React frontend (web, PWA and Capacitor Android) talks to an Express backend for auth, bookings, wallet and salary, which proxies chat to a TypeScript AI service running the agent, RAG, recommender and trust models. Every step produces data that makes the next one fairer.',
+    },
+    status: 'Active',
+    role: 'AI & Frontend · Team Capstone',
+    category: 'AI · Full-Stack · Mobile',
+    featured: true,
+  },
   intrivue: {
     key: 'intrivue',
     name: 'IntriVue',
@@ -249,5 +314,5 @@ export const PROJECTS = {
   },
 };
 
-export const FEATURED_KEYS = ['inhire', 'intrivue', 'pathaegis', 'finflow'];
+export const FEATURED_KEYS = ['inhire', 'sahaai', 'intrivue', 'pathaegis', 'finflow'];
 export const ALL_KEYS = Object.keys(PROJECTS);

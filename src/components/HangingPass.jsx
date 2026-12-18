@@ -19,7 +19,8 @@ export default function HangingPass() {
     const hold = wrap.querySelectorAll('.hp-ring,.hp-clip,.hp-bar');
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    const N = 7, G = 0.8, DAMP = 0.982, SH = 'rgba(0,0,0,.28)';
+    const N = 7, G = 0.8, DAMP = 0.982;
+    let SH = 'rgba(0,0,0,.28)';
     let P = [], B, K, W, H, dpr, ax, L, R, CH, SX, SY;
     let ry = 0, rv = 0, ft = 0, flipped = false, drag = false, moved = 0, gu = 0, gw = 0, mx = 0, my = 0;
     let TW = [], TV = [], TS = [], RS = [], te = 0, tX = 0, tY = 0;
@@ -27,18 +28,30 @@ export default function HangingPass() {
 
     const mk = () => { const c = document.createElement('canvas'); c.width = 66; c.height = 192; return c; };
     const tex = mk(), tex2 = mk();
-    (() => {
+    // Strap colour: black in dark mode, wine red in light mode.
+    const STRAP = {
+      dark:  { front: ['#141414', '#1c1c1c', '#181818', '#141414'], back: ['#050505', '#121212', '#101010', '#050505'] },
+      light: { front: ['#5a0f1e', '#74182a', '#6a1424', '#5a0f1e'], back: ['#3a0812', '#52101e', '#490d1a', '#3a0812'] },
+    };
+    const paintTex = () => {
+      const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+      const pal = STRAP[isLight ? 'light' : 'dark'];
+      SH = isLight ? 'rgba(110,18,38,.34)' : 'rgba(0,0,0,.28)'; // strap's cast shadow
+      const stops = [0, 0.22, 0.78, 1];
       const t = tex.getContext('2d');
       for (let k = 0; k < 2; k++) {
         const g = t.createLinearGradient(0, 0, 66, 0);
-        g.addColorStop(0, '#141414'); g.addColorStop(0.22, '#1c1c1c'); g.addColorStop(0.78, '#181818'); g.addColorStop(1, '#141414');
+        stops.forEach((p, i) => g.addColorStop(p, pal.front[i]));
         t.fillStyle = g; t.fillRect(0, k * 96, 66, 96);
       }
       const t2 = tex2.getContext('2d');
       const g2 = t2.createLinearGradient(0, 0, 66, 0);
-      g2.addColorStop(0, '#050505'); g2.addColorStop(0.25, '#121212'); g2.addColorStop(0.75, '#101010'); g2.addColorStop(1, '#050505');
+      [0, 0.25, 0.75, 1].forEach((p, i) => g2.addColorStop(p, pal.back[i]));
       t2.fillStyle = g2; t2.fillRect(0, 0, 66, 192);
-    })();
+    };
+    paintTex();
+    const themeObs = new MutationObserver(paintTex);
+    themeObs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
     const pt = (x, y, w) => ({ x, y, px: x, py: y, w });
 
@@ -192,6 +205,7 @@ export default function HangingPass() {
 
     return () => {
       cancelAnimationFrame(raf); ro.disconnect();
+      themeObs.disconnect();
       card.removeEventListener('pointerdown', onDown);
       card.removeEventListener('pointermove', onMove);
       card.removeEventListener('pointerup', onUp);

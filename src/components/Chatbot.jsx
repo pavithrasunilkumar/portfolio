@@ -160,8 +160,14 @@ export default function Chatbot() {
   return (
     <>
       <button className="chat-fab" id="chatFab" aria-label="Open chat assistant" onClick={() => setOpen((v) => !v)}>
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z" />
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+          <rect x="4" y="8" width="16" height="12" rx="4" />
+          <path d="M12 8V4.5" />
+          <circle cx="12" cy="3.5" r="1.2" />
+          <path d="M2 13v3M22 13v3" />
+          <circle cx="9" cy="13.5" r="1" fill="currentColor" />
+          <circle cx="15" cy="13.5" r="1" fill="currentColor" />
+          <path d="M9.5 17h5" />
         </svg>
         <span className="chat-fab-dot"></span>
       </button>

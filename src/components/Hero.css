@@ -31,12 +31,11 @@
 .hv2-lede strong{color:var(--text);font-weight:600;}
 
 .hv2-fact-row{
-  display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.9rem;
+  display:flex;flex-wrap:wrap;gap:.6rem 1.8rem;margin-bottom:1.9rem;
 }
 .hv2-fact-pill{
   display:flex;align-items:center;gap:.45rem;
-  padding:.42rem .85rem;border-radius:999px;
-  border:1px solid var(--border);background:var(--surface-2);
+  padding:.42rem 0;border:none;background:none;
   font-size:.78rem;color:var(--text-dim);
 }
 .hv2-fact-pill svg{color:var(--accent);flex-shrink:0;}
